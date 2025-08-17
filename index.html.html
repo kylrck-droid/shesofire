@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 3 Months, My Love 💖</title>
+  <meta name="description" content="A tiny, adorable website to celebrate our 3‑month anniversary."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ffeaf3;
+      --bg2:#eaf7ff;
+      --primary:#ff6fa7;
+      --primary-2:#ff95bf;
+      --accent:#7ad1ff;
+      --ink:#3a2c3b;
+      --card:#ffffffcc;
+      --glass:rgba(255,255,255,.65);
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 10% -10%, var(--bg2), transparent),
+                  radial-gradient(1000px 700px at 110% 0%, var(--bg1), transparent),
+                  linear-gradient(135deg, #fff, #fff);
+      overflow-x:hidden;
+    }
+    /* Floating soft blobs */
+    .blob{
+      position:absolute; filter:blur(40px); opacity:.45; z-index:-2; animation:float 22s ease-in-out infinite;
+    }
+    .b1{width:420px;height:420px; background:#ffb3cf; top:-120px; left:-80px; border-radius:50% 60% 45% 65%/60% 50% 55% 45%;}
+    .b2{width:500px;height:500px; background:#b6e6ff; bottom:-160px; right:-120px; border-radius:60% 40% 55% 45%/50% 60% 40% 50%; animation-duration:28s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(18px) rotate(4deg)}}
+
+    header{
+      padding:48px 20px 20px;
+      text-align:center;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; padding:8px 14px; border-radius:999px; background:var(--glass); box-shadow:var(--shadow); backdrop-filter: blur(8px);
+      font-weight:600; font-size:14px;
+    }
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--primary); box-shadow:0 0 0 6px rgba(255,111,167,.15)}
+    h1{
+      margin:16px auto 4px; max-width:900px; line-height:1.1; font-family:'Pacifico', cursive; font-size: clamp(36px, 6vw, 68px); color:#ff478f; letter-spacing:.5px;
+    }
+    .subtitle{opacity:.8; font-weight:500}
+
+    .container{max-width:1000px;margin:24px auto;padding:0 18px 80px}
+
+    .card{
+      background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); backdrop-filter: blur(8px);
+      padding:22px; margin:14px 0;
+    }
+
+    /* Heart rain */
+    .heart{ position: fixed; top:-20px; font-size:16px; animation: drop 6s linear forwards; pointer-events:none; z-index:50; }
+    @keyframes drop{ to{ transform: translateY(110vh) rotate(360deg); opacity:.2 } }
+
+    /* Section: Timer */
+    .timer{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; }
+    .tile{ text-align:center; padding:18px; border-radius:16px; background:#fff; box-shadow:var(--shadow) }
+    .tile .num{ font-size: clamp(28px, 4.5vw, 44px); font-weight:700; color:#ff4a92 }
+    .tile .lab{ opacity:.7; font-weight:600 }
+
+    /* Section: Love meter */
+    .meter{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center }
+    .mini-heart{ width:34px; height:34px; transform:scale(.9); transition:.25s transform;
+      background: radial-gradient(circle at 30% 30%, #fff6, transparent 60%), linear-gradient(135deg, var(--primary), var(--primary-2));
+      clip-path: path('M12 4 C12 2, 9 0, 6 2 C3 0, 0 2, 0 6 C0 10, 6 14, 6 14 C6 14, 12 10, 12 6 C12 4, 12 4, 12 4 Z');
+      -webkit-clip-path: path('M12 4 C12 2, 9 0, 6 2 C3 0, 0 2, 0 6 C0 10, 6 14, 6 14 C6 14, 12 10, 12 6 C12 4, 12 4, 12 4 Z');
+      border-radius:8px; box-shadow:0 6px 16px rgba(255,79,146,.25)
+    }
+    .mini-heart:hover{ transform:scale(1) }
+
+    /* Section: Reasons */
+    .grid{ display:grid; grid-template-columns: repeat( auto-fit, minmax(220px, 1fr)); gap:14px }
+    .reason{ position:relative; padding:18px 16px 18px 18px; border-radius:18px; background:#fff; box-shadow:var(--shadow); overflow:hidden }
+    .reason h3{ margin:0 0 8px; font-size:18px; color:#ff4a92 }
+    .reason p{ margin:0; opacity:.85 }
+    .reason::after{ content:"❤"; position:absolute; right:-8px; bottom:-6px; font-size:64px; opacity:.08; transform:rotate(-18deg) }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns:repeat( auto-fit, minmax(160px,1fr)); gap:10px }
+    .gallery img{ width:100%; height:180px; object-fit:cover; border-radius:16px; box-shadow:var(--shadow) }
+
+    /* Big letter modal */
+    dialog{ border:none; border-radius:24px; padding:0; box-shadow:0 30px 80px rgba(0,0,0,.25); width:min(680px, 90vw) }
+    dialog::backdrop{ background: linear-gradient(#0002,#0005) }
+    .letter{ padding:26px; background:#fff; border-radius:24px }
+    .letter h2{ margin:0 0 8px; font-family:'Pacifico', cursive; color:#ff4a92 }
+    .letter p{ line-height:1.7 }
+    .letter .close{ margin-top:14px; display:inline-block; background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#fff; border:none; padding:10px 16px; border-radius:999px; font-weight:700; cursor:pointer }
+
+    /* Buttons */
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 18px; border-radius:999px; font-weight:700; box-shadow:var(--shadow);
+      background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:white; transition: transform .12s ease;
+    }
+    .btn:active{ transform: translateY(1px) }
+
+    footer{ text-align:center; opacity:.7; padding:28px 0 10px; font-size:14px }
+
+    /* Typing effect */
+    .typing{ display:inline-block; border-right:3px solid #ff4a92; white-space:nowrap; overflow:hidden; animation: caret 0.9s step-end infinite }
+    @keyframes caret{ 50%{ border-color:transparent } }
+
+    /* Confetti Canvas */
+    #confetti{ position:fixed; inset:0; pointer-events:none; z-index:40 }
+
+    /* Responsive tweaks */
+    @media (max-width:560px){
+      .timer{ grid-template-columns: repeat(2, minmax(0,1fr)) }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <canvas id="confetti" width="0" height="0" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="badge"><span class="dot"></span> Celebrating Us • 3 Months</div>
+    <h1><span id="typed" class="typing" aria-live="polite">Happy 3 Months, Shenane! 💗</span></h1>
+    <p class="subtitle">Three months of laughs, little moments, and big love.</p>
+    <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+      <button class="btn" id="openLetter">Open Love Letter 💌</button>
+      <button class="btn" id="burst">Confetti! 🎉</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="since-title">
+      <h2 id="since-title">Time Since Day One ⏳</h2>
+      <p style="margin-top:-8px">We started this adventure on <strong id="start-date-label"></strong>.</p>
+      <div class="timer" id="timer" role="group" aria-label="time since day one">
+        <!-- tiles inserted by JS -->
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="meter-title">
+      <h2 id="meter-title">Love Meter (scientifically accurate 💯)</h2>
+      <div class="meter" id="meter"></div>
+      <p style="text-align:center; margin-top:10px">Every heart = infinite love × 10</p>
+    </section>
+
+    <section class="card" aria-labelledby="reasons-title">
+      <h2 id="reasons-title">Little Reasons I Love You</h2>
+      <div class="grid">
+        <article class="reason"><h3>Your Smile</h3><p>It turns ordinary moments into golden memories.</p></article>
+        <article class="reason"><h3>Your Kindness</h3><p>You make everyone around you feel seen and safe.</p></article>
+        <article class="reason"><h3>Your Laugh</h3><p>It’s my favorite melody and my daily sunshine.</p></article>
+        <article class="reason"><h3>Your Courage</h3><p>You chase your goals with a brave, bright heart.</p></article>
+        <article class="reason"><h3>Your Presence</h3><p>Even quiet moments with you feel full and warm.</p></article>
+        <article class="reason"><h3>Your Support</h3><p>You believe in me—loudly, softly, always.</p></article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="memories-title">
+      <h2 id="memories-title">Tiny Gallery of Us 📸</h2>
+      <p style="margin-top:-8px">je taime baba.)</p>
+     
+<div class="gallery">
+  <img src="photo1.jpg" alt="Ebene Park" />
+  <img src="photo2.jpg" alt="Our first time in a cinema" />
+  <img src="photo3.jpg" alt="2 crazy peeps lor Metro Reduit" />
+</div>
+      
+    </section>
+
+    <section class="card" aria-labelledby="message-title">
+      <h2 id="message-title">A Little Promise 🤍</h2>
+      <p>
+        Three months down, a forever to explore. I’ll keep choosing you in the big ways—
+        and in the tiny ways that matter just as much. Here’s to more shared sunsets,
+        inside jokes, and sleepy calls. I love you, endlessly.
+      </p>
+    </section>
+  </main>
+
+  <dialog id="letter">
+    <div class="letter">
+      <h2>Dear Shenane,</h2>
+      <p>
+        Happy 3 months, my love. In every day with you, there’s a small miracle—your laugh after a long day, the way you listen, the way you make even
+        ordinary moments feel like our own secret celebration. Thank you for being gentle and brave and wonderfully you. I’m so proud of us, and I can’t wait for everything ahead.
+      </p>
+      <p>Always yours,<br/>Kylan 💗</p>
+      <button class="close" id="closeLetter">Close</button>
+    </div>
+  </dialog>
+
+  <footer>
+    Made with love by Kylan • <span id="today"></span>
+  </footer>
+
+  <script>
+    /* =====================
+       🎯 QUICK PERSONALIZE
+       =====================
+       - Change your partner's name below.
+       - Set your real "day one" date (YYYY-MM-DD).
+    */
+    const PARTNER_NAME = 'Shenane';
+    // Set this to your real start date! Default is 3 months before Aug 17, 2025.
+    const START_DATE = new Date('2025-5-23');
+
+    // Typing headline
+    const typedEl = document.getElementById('typed');
+    const headline = `Happy 3 Months, ${PARTNER_NAME}! 💗`;
+    typedEl.textContent = '';
+    let i=0; const typer = () => { if(i<=headline.length){ typedEl.textContent = headline.slice(0,i++); setTimeout(typer, 60);} }; typer();
+
+    // Start date label
+    const startLabel = document.getElementById('start-date-label');
+    startLabel.textContent = START_DATE.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+
+    // Timer tiles
+    const timerEl = document.getElementById('timer');
+    function updateTimer(){
+      const now = new Date();
+      let diff = Math.max(0, now - START_DATE);
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const mins = Math.floor((diff / (1000*60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      timerEl.innerHTML = '';
+      const items = [ ['Days', days], ['Hours', hours], ['Minutes', mins], ['Seconds', secs] ];
+      for(const [lab, num] of items){
+        const tile = document.createElement('div'); tile.className='tile';
+        tile.innerHTML = `<div class="num" aria-label="${lab}">${num}</div><div class="lab">${lab}</div>`;
+        timerEl.appendChild(tile);
+      }
+    }
+    updateTimer(); setInterval(updateTimer, 1000);
+
+    // Love meter hearts
+    const meter = document.getElementById('meter');
+    for(let j=0;j<48;j++){
+      const h = document.createElement('div'); h.className='mini-heart'; h.title='I love you';
+      h.style.width = h.style.height = (28 + Math.random()*14) + 'px';
+      h.style.background = `linear-gradient(135deg, var(--primary), var(--primary-2))`;
+      meter.appendChild(h);
+    }
+
+    // Heart rain
+    function heartRain(){
+      for(let k=0;k<18;k++){
+        const span = document.createElement('span');
+        span.className='heart'; span.textContent = ['❤','💖','💗','💘','💝'][Math.floor(Math.random()*5)];
+        span.style.left = Math.random()*100 + 'vw';
+        span.style.fontSize = (12 + Math.random()*28) + 'px';
+        span.style.animationDuration = (4 + Math.random()*4) + 's';
+        document.body.appendChild(span);
+        setTimeout(()=>span.remove(), 7000);
+      }
+    }
+    setInterval(heartRain, 3500);
+
+    // Confetti burst (tiny canvas)
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+
+    function confettiBurst(){
+      const pieces = Array.from({length: 160}, ()=>({
+        x: Math.random()*canvas.width,
+        y: Math.random()*-50,
+        s: 4+Math.random()*6,
+        r: Math.random()*Math.PI,
+        v: 2+Math.random()*3,
+        w: (Math.random()-.5)*0.2,
+      }));
+      const colors = ['#ff6fa7','#7ad1ff','#ffd166','#95ffb3'];
+      let t=0; const maxT=180;
+      function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p=>{
+          p.y+=p.v; p.r+=p.w; p.x+=Math.sin(p.y/30);
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+          ctx.fillStyle = colors[pieces.indexOf(p)%colors.length];
+          ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);
+          ctx.restore();
+        });
+        t++; if(t<maxT) requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    document.getElementById('burst').addEventListener('click', confettiBurst);
+
+    // Letter modal
+    const letter = document.getElementById('letter');
+    document.getElementById('openLetter').addEventListener('click', ()=> letter.showModal());
+    document.getElementById('closeLetter').addEventListener('click', ()=> letter.close());
+
+    // Footer date
+    document.getElementById('today').textContent = new Date().toLocaleDateString(undefined, {month:'long', day:'numeric', year:'numeric'});
+  </script>
+</body>
+</html>
